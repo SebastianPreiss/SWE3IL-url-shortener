@@ -14,7 +14,7 @@ RUN dotnet publish UrlShortener.csproj \
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /app
 RUN apt-get update \
-    && apt-get install --no-install-recommends --yes libgssapi-krb5-2 \
+    && apt-get install --no-install-recommends --yes curl libgssapi-krb5-2 \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=build /app/publish ./
