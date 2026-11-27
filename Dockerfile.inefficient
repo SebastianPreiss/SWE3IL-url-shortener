@@ -1,0 +1,8 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0
+
+WORKDIR /src
+COPY . .
+RUN dotnet publish UrlShortener.csproj --configuration Release --output /app
+
+EXPOSE 8080
+ENTRYPOINT ["dotnet", "/app/UrlShortener.dll"]

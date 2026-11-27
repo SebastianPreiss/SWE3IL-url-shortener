@@ -1,0 +1,10 @@
+.git
+.github
+.vs
+.vscode
+bin
+obj
+.env
+.env.*
+!.env.example
+Dockerfile.inefficient
